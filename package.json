@@ -42,7 +42,7 @@
     "html2canvas": "^1.4.1",
     "i18next": "^26.3.6",
     "jspdf": "^4.2.1",
-    "papaparse": "^5.5.4",
+    "papaparse": "^5.7.1",
     "pdfjs-dist": "^6.1.200",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
