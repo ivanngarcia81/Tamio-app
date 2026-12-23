@@ -43,7 +43,25 @@
     .lead, footer { color: #98989d; }
     .sep { background: #2c2c2e; }
   }
+  /* Abierta desde la app (`?app=1`), sin «← Tamio»: lleva a la portada, que
+     enseña los precios del web, y la app no puede mandar a pagar fuera. */
+  .en-app .back{display:none;}
 </style>
+<script>
+if (new URLSearchParams(location.search).has("app")) {
+  document.documentElement.classList.add("en-app");
+  // Las páginas legales se enlazan entre sí: que la siguiente también sepa que
+  // viene de la app.
+  addEventListener("DOMContentLoaded", () => {
+    for (const a of document.querySelectorAll('a[href*=".html"]')) {
+      const u = new URL(a.getAttribute("href"), location.href);
+      if (u.origin !== location.origin) continue;
+      u.searchParams.set("app", "1");
+      a.href = u.href;
+    }
+  });
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -53,10 +71,25 @@
 
     <section id="es">
       <h1>Cancelar o cambiar tu suscripción</h1>
-      <p class="lead">La suscripción de Tamio se cobra a través de Lemon Squeezy, nuestro
-      proveedor de pagos, y se administra desde tu página de facturación, no desde la app.</p>
+      <p class="lead">Se cancela en el mismo sitio donde te suscribiste: con Apple, si lo
+      hiciste desde la app, o en tu página de facturación, si lo hiciste en nuestro sitio
+      web.</p>
 
-      <h2>Cómo cancelar</h2>
+      <h2>Si te suscribiste desde la app, con Apple</h2>
+      <ol>
+        <li>En el iPhone o el iPad, abre <strong>Ajustes</strong>, toca tu nombre y luego
+        <strong>Suscripciones</strong>. En el Mac, abre <strong>App Store</strong>, haz clic
+        en tu nombre, luego en <strong>Ajustes de la cuenta</strong>, y busca
+        <strong>Suscripciones</strong>.</li>
+        <li>Elige <strong>Tamio</strong> y cancela la suscripción, o cambia entre mensual y
+        anual.</li>
+      </ol>
+      <p>Hazlo con la cuenta de Apple con la que compraste, y al menos 24 horas antes de que
+      termine el periodo o la prueba gratis. Nosotros no podemos cancelarla por ti.</p>
+
+      <h2>Si te suscribiste en nuestro sitio web</h2>
+      <p>Esas suscripciones se cobran a través de Lemon Squeezy, nuestro proveedor de
+      pagos.</p>
       <ol>
         <li>Entra en tu página de facturación:
         <a href="https://tamio1.lemonsqueezy.com/billing">tamio1.lemonsqueezy.com/billing</a>.</li>
@@ -72,17 +105,17 @@
       <h2>Qué pasa después</h2>
       <ul>
         <li><strong>Sigues usando Tamio con normalidad hasta el final del periodo que ya
-        pagaste.</strong> Cancelar solo evita la siguiente renovación.</li>
+        pagaste o de la prueba gratis.</strong> Cancelar solo evita la siguiente renovación.</li>
         <li>Al terminar ese periodo, Tamio te da <strong>10 días más</strong>, con un aviso.</li>
         <li>Después, Tamio queda en <strong>solo lectura</strong>: puedes abrirlo, ver todos tus
         registros y exportarlos, pero no anotar ni cambiar nada.</li>
-        <li><strong>Tus datos no se borran al cancelar.</strong> Si vuelves a suscribirte con el
-        mismo correo, todo sigue ahí.</li>
+        <li><strong>Tus datos no se borran al cancelar.</strong> Si vuelves a suscribirte con la
+        misma cuenta de Tamio (en el sitio web, con el mismo correo), todo sigue ahí.</li>
       </ul>
 
       <h2>Reembolsos</h2>
       <p>Si no quedaste conforme, lo explicamos en la
-      <a href="reembolsos.html">política de reembolsos</a> (en inglés).</p>
+      <a href="reembolsos.html#es">política de reembolsos</a>.</p>
 
       <h2>Borrar tu cuenta y tus datos</h2>
       <p>Desde la app, en <strong>Ajustes · Cuenta · Borrar mi cuenta</strong>.
@@ -94,10 +127,23 @@
 
     <section id="en">
       <h1>Manage or cancel your subscription</h1>
-      <p class="lead">Tamio subscriptions are billed through Lemon Squeezy, our payment
-      provider, and are managed from your billing page, not from the app.</p>
+      <p class="lead">You cancel in the same place where you subscribed: with Apple, if you
+      did it in the app, or on your billing page, if you did it on our website.</p>
 
-      <h2>How to cancel</h2>
+      <h2>If you subscribed in the app, through Apple</h2>
+      <ol>
+        <li>On iPhone or iPad, open <strong>Settings</strong>, tap your name, then
+        <strong>Subscriptions</strong>. On Mac, open the <strong>App Store</strong>, click
+        your name, then <strong>Account Settings</strong>, and find
+        <strong>Subscriptions</strong>.</li>
+        <li>Choose <strong>Tamio</strong> and cancel the subscription, or switch between
+        monthly and yearly.</li>
+      </ol>
+      <p>Use the Apple Account you purchased with, and do it at least 24 hours before the
+      period or the free trial ends. We can’t cancel it for you.</p>
+
+      <h2>If you subscribed on our website</h2>
+      <p>Those subscriptions are billed through Lemon Squeezy, our payment provider.</p>
       <ol>
         <li>Go to your billing page:
         <a href="https://tamio1.lemonsqueezy.com/billing">tamio1.lemonsqueezy.com/billing</a>.</li>
@@ -113,16 +159,16 @@
       <h2>What happens next</h2>
       <ul>
         <li><strong>You keep using Tamio as usual until the end of the period you already
-        paid for.</strong> Cancelling only stops the next renewal.</li>
+        paid for or of the free trial.</strong> Cancelling only stops the next renewal.</li>
         <li>When that period ends, Tamio gives you <strong>10 more days</strong>, with a notice.</li>
         <li>After that, Tamio becomes <strong>read-only</strong>: you can open it, see all your
         records and export them, but you can’t add or change anything.</li>
         <li><strong>Your data isn’t deleted when you cancel.</strong> If you subscribe again with
-        the same email, everything is still there.</li>
+        the same Tamio account (on the website, the same email), everything is still there.</li>
       </ul>
 
       <h2>Refunds</h2>
-      <p>If you’re not happy, see our <a href="reembolsos.html">Refund Policy</a>.</p>
+      <p>If you’re not happy, see our <a href="reembolsos.html#en">Refund Policy</a>.</p>
 
       <h2>Deleting your account and data</h2>
       <p>From the app, under <strong>Settings · Account · Delete my account</strong>.

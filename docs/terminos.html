@@ -15,6 +15,9 @@
   .fecha{color:#8a8a8e;font-size:14px;margin:0 0 22px;}
   p,li{font-size:15.5px;} a{color:#2f855a;}
   .back{display:inline-block;margin-bottom:20px;font-size:14px;}
+  /* Abierta desde la app (`?app=1`), sin «← Tamio»: lleva a la portada, que
+     enseña los precios del web, y la app no puede mandar a pagar fuera. */
+  .en-app .back{display:none;}
   .lang-switch{text-align:center;margin-bottom:26px;font-size:14px;}
   .lang-switch a{text-decoration:none;font-weight:600;}
   .sep{height:1px;background:#e5e5ea;border:0;margin:44px 0;}
@@ -24,6 +27,21 @@
     .fecha,footer{color:#98989d;} a{color:#48bb78;} .sep{background:#2c2c2e;}
   }
 </style>
+<script>
+if (new URLSearchParams(location.search).has("app")) {
+  document.documentElement.classList.add("en-app");
+  // Las páginas legales se enlazan entre sí: que la siguiente también sepa que
+  // viene de la app.
+  addEventListener("DOMContentLoaded", () => {
+    for (const a of document.querySelectorAll('a[href*=".html"]')) {
+      const u = new URL(a.getAttribute("href"), location.href);
+      if (u.origin !== location.origin) continue;
+      u.searchParams.set("app", "1");
+      a.href = u.href;
+    }
+  });
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -33,7 +51,7 @@
 
     <section id="es">
     <h1>Términos del servicio</h1>
-    <p class="fecha">Última actualización: 26 de septiembre de 2026</p>
+    <p class="fecha">Última actualización: 23 de diciembre de 2026</p>
 
     <p>Estos Términos rigen el uso de Tamio («la app», «el servicio», «nosotros»), un
     software por suscripción que ayuda a las iglesias a llevar las tareas de tesorería
@@ -51,16 +69,33 @@
     iglesia que registras.</p>
 
     <h2>3. Suscripciones y cobros</h2>
-    <p>Tamio se ofrece con suscripción mensual o anual, que se cobra por iglesia. Los
-    pagos los procesa nuestro proveedor de pagos, Lemon Squeezy, que actúa como
-    vendedor registrado («merchant of record»). Las suscripciones se renuevan solas
-    hasta que se cancelan. Puedes cancelar en cualquier momento
-    (<a href="suscripcion.html#es">cómo cancelar</a>); al cancelar se detienen las
-    renovaciones futuras, y la cancelación vale al terminar el periodo ya pagado.</p>
+    <p>Tamio se ofrece con suscripción mensual o anual, que se cobra por iglesia. El
+    precio y el periodo se ven antes de confirmar la compra. Quién te cobra depende de
+    dónde te suscribiste:</p>
+    <ul>
+      <li><strong>Desde la app (iPhone, iPad o Mac):</strong> la compra se hace con
+      Apple. El cobro va a tu cuenta de Apple al confirmar la compra o, si tienes prueba
+      gratis, cuando la prueba termina.</li>
+      <li><strong>Desde nuestro sitio web:</strong> el pago lo procesa nuestro proveedor,
+      Lemon Squeezy, que actúa como vendedor registrado («merchant of record»).</li>
+    </ul>
+    <p><strong>Prueba gratis.</strong> A quien se suscribe por primera vez desde la app,
+    Apple puede ofrecerle 14 días gratis. Si te corresponde, lo verás antes de confirmar.
+    Al terminar la prueba, la suscripción empieza a cobrarse sola. Para que no se te
+    cobre, cancélala al menos 24 horas antes de que termine.</p>
+    <p><strong>Renovación y cancelación.</strong> Las suscripciones se renuevan solas
+    hasta que se cancelan. Con Apple, cancela al menos 24 horas antes de que termine el
+    periodo para que no se cobre el siguiente. Puedes cancelar en cualquier momento, en
+    el mismo sitio donde te suscribiste (<a href="suscripcion.html#es">cómo
+    cancelar</a>); al cancelar se detienen las renovaciones futuras, y conservas Tamio
+    hasta el final del periodo ya pagado o de la prueba.</p>
+    <p><strong>Sin suscripción,</strong> Tamio queda en solo lectura: puedes entrar y ver
+    y exportar lo que tengas, pero no anotar ni cambiar registros.</p>
 
     <h2>4. Reembolsos</h2>
     <p>Los reembolsos se manejan como dice nuestra <a href="reembolsos.html#es">Política
-    de reembolsos</a>.</p>
+    de reembolsos</a>. Los de compras hechas con Apple los pide cada quien a Apple, que
+    es quien los decide.</p>
 
     <h2>5. Uso aceptable</h2>
     <p>Te comprometes a no hacer mal uso del servicio; por ejemplo, intentar romper su
@@ -99,7 +134,7 @@
 
     <section id="en" lang="en">
     <h1>Terms of Service</h1>
-    <p class="fecha">Last updated: September 26, 2026</p>
+    <p class="fecha">Last updated: December 23, 2026</p>
 
     <p>These Terms govern your use of Tamio ("the app", "the service", "we", "us"),
     subscription software that helps churches manage treasury and secretariat tasks.
@@ -117,15 +152,33 @@
     and be authorized to manage the church you register.</p>
 
     <h2>3. Subscriptions and billing</h2>
-    <p>Tamio is offered on a monthly or annual subscription, billed per church.
-    Payments are processed by our payment provider, Lemon Squeezy, who acts as the
-    merchant of record. Subscriptions renew automatically until cancelled. You can cancel at
-    any time (<a href="suscripcion.html#en">how to cancel</a>); cancellation stops future
-    renewals and takes effect at the end of the current billing period.</p>
+    <p>Tamio is offered on a monthly or annual subscription, billed per church. The
+    price and the billing period are shown before you confirm the purchase. Who charges
+    you depends on where you subscribed:</p>
+    <ul>
+      <li><strong>In the app (iPhone, iPad or Mac):</strong> the purchase is made through
+      Apple. Your Apple Account is charged when you confirm the purchase or, if you have a
+      free trial, when the trial ends.</li>
+      <li><strong>On our website:</strong> the payment is processed by our provider,
+      Lemon Squeezy, who acts as the merchant of record.</li>
+    </ul>
+    <p><strong>Free trial.</strong> Apple may offer 14 days free to people subscribing for
+    the first time in the app. If you are eligible, you will see it before you confirm.
+    When the trial ends, the paid subscription starts automatically. To avoid being
+    charged, cancel at least 24 hours before it ends.</p>
+    <p><strong>Renewal and cancellation.</strong> Subscriptions renew automatically until
+    cancelled. With Apple, cancel at least 24 hours before the current period ends to
+    avoid being charged for the next one. You can cancel at any time, in the same place
+    where you subscribed (<a href="suscripcion.html#en">how to cancel</a>); cancellation
+    stops future renewals, and you keep Tamio until the end of the period you already paid
+    for or of the trial.</p>
+    <p><strong>Without a subscription,</strong> Tamio is read-only: you can sign in and
+    view and export what you have, but you can't add or change records.</p>
 
     <h2>4. Refunds</h2>
     <p>Refunds are handled as described in our <a href="reembolsos.html#en">Refund
-    Policy</a>.</p>
+    Policy</a>. Refunds for purchases made through Apple are requested from Apple, who
+    decides on them.</p>
 
     <h2>5. Acceptable use</h2>
     <p>You agree not to misuse the service — for example, by attempting to breach its

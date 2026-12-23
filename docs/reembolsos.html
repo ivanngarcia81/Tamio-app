@@ -23,7 +23,25 @@
     body{background:#000;color:#f2f2f7;} .card{background:#1c1c1e;box-shadow:none;border:1px solid #2c2c2e;}
     .fecha,footer{color:#98989d;} a{color:#48bb78;} .sep{background:#2c2c2e;}
   }
+  /* Abierta desde la app (`?app=1`), sin «← Tamio»: lleva a la portada, que
+     enseña los precios del web, y la app no puede mandar a pagar fuera. */
+  .en-app .back{display:none;}
 </style>
+<script>
+if (new URLSearchParams(location.search).has("app")) {
+  document.documentElement.classList.add("en-app");
+  // Las páginas legales se enlazan entre sí: que la siguiente también sepa que
+  // viene de la app.
+  addEventListener("DOMContentLoaded", () => {
+    for (const a of document.querySelectorAll('a[href*=".html"]')) {
+      const u = new URL(a.getAttribute("href"), location.href);
+      if (u.origin !== location.origin) continue;
+      u.searchParams.set("app", "1");
+      a.href = u.href;
+    }
+  });
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -33,12 +51,19 @@
 
     <section id="es">
     <h1>Política de reembolsos</h1>
-    <p class="fecha">Última actualización: 26 de septiembre de 2026</p>
+    <p class="fecha">Última actualización: 23 de diciembre de 2026</p>
 
     <p>Queremos que estés contento con Tamio. Esta política explica cuándo puedes
-    recibir el reembolso de tu suscripción.</p>
+    recibir el reembolso de tu suscripción. Depende de dónde te suscribiste.</p>
 
-    <h2>Garantía de devolución de 14 días</h2>
+    <h2>Si te suscribiste desde la app, con Apple</h2>
+    <p>Apple hace el cobro y también decide los reembolsos; nosotros no podemos
+    devolver una compra hecha con Apple. Pídelo en
+    <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, con la cuenta
+    de Apple con la que compraste. Si tienes algún problema, escríbenos y te ayudamos.
+    Lo que sigue vale solo para las suscripciones hechas en nuestro sitio web.</p>
+
+    <h2>Si te suscribiste en nuestro sitio web: garantía de 14 días</h2>
     <p>Si no estás satisfecho, puedes pedir el reembolso completo dentro de los
     <strong>14 días</strong> siguientes a tu primer pago. Solo escríbenos y te
     devolvemos ese pago, sin preguntas.</p>
@@ -65,12 +90,19 @@
 
     <section id="en" lang="en">
     <h1>Refund Policy</h1>
-    <p class="fecha">Last updated: September 26, 2026</p>
+    <p class="fecha">Last updated: December 23, 2026</p>
 
     <p>We want you to be happy with Tamio. This policy explains when you can get a
-    refund on your subscription.</p>
+    refund on your subscription. It depends on where you subscribed.</p>
 
-    <h2>14-day money-back guarantee</h2>
+    <h2>If you subscribed in the app, through Apple</h2>
+    <p>Apple charges you and also decides on refunds; we are not able to refund a purchase
+    made through Apple. Request it at
+    <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, signed in with
+    the Apple Account you purchased with. If you run into trouble, write to us and we will
+    help. Everything below applies only to subscriptions made on our website.</p>
+
+    <h2>If you subscribed on our website: 14-day money-back guarantee</h2>
     <p>If you are not satisfied, you can request a full refund within <strong>14 days
     </strong> of your first payment. Just email us and we will refund that payment,
     no questions asked.</p>
